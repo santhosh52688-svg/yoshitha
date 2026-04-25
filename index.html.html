@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santhosh & Yoshitha — Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Dancing+Script:wght@400;500;600;700&family=Lato:wght@100;200;300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory:    #fef9f4;
+  --parchment:#faf3eb;
+  --blush:    #f9ece3;
+  --soft:     #f2ddd3;
+  --petal:    #e8c8bc;
+  --rose:     #b85c50;
+  --rose2:    #c97060;
+  --deep:     #8a3a30;
+  --gold:     #c4924a;
+  --gold2:    #ddb06a;
+  --tan:      #a07050;
+  --ink:      #2c1810;
+  --warm:     #5a3020;
+  --muted:    #9a7060;
+  --lightmut: #c4a898;
+  --shadow:   rgba(184,92,80,.13);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Lato',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:transform .2s;}
+#cur-o{position:fixed;width:32px;height:32px;border:1px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.45;transition:all .08s linear;}
+
+/* ── CANVAS (petals) ── */
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* ── GRAIN ── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.028'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;
+}
+
+/* ════════════════ HERO ════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 2rem 6rem;
+  overflow:hidden;z-index:2;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,  #fce9de 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 80%, #fde8dc 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 0% 60%,   #fef0e8 0%, transparent 60%),
+    var(--ivory);
+}
+
+/* big decorative arcs */
+.hero-arc{position:absolute;border-radius:50%;border:1px solid rgba(184,92,80,.07);pointer-events:none;}
+.ha1{width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);animation:arcBreath 9s ease-in-out infinite;}
+.ha2{width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);border-style:dashed;border-color:rgba(196,146,74,.06);animation:arcBreath 9s ease-in-out infinite reverse;}
+.ha3{width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(184,92,80,.05);animation:arcBreath 7s ease-in-out infinite 1s;}
+@keyframes arcBreath{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.03);}}
+
+/* decorative corner flourishes */
+.corner{position:absolute;font-size:2.5rem;color:rgba(184,92,80,.12);pointer-events:none;font-family:'Dancing Script',cursive;}
+.corner.tl{top:2rem;left:2rem;}
+.corner.tr{top:2rem;right:2rem;transform:scaleX(-1);}
+.corner.bl{bottom:5rem;left:2rem;transform:scaleY(-1);}
+.corner.br{bottom:5rem;right:2rem;transform:scale(-1);}
+
+.hero-label{
+  font-family:'Cinzel Decorative',serif;
+  font-size:.55rem;letter-spacing:.7em;color:var(--gold);
+  margin-bottom:2.5rem;
+  opacity:0;animation:riseUp 1s ease forwards .2s;
+}
+
+.hero-script{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(4.5rem,13vw,9.5rem);
+  color:var(--rose);line-height:.95;
+  filter:drop-shadow(0 6px 25px rgba(184,92,80,.18));
+  opacity:0;animation:riseUp 1.2s ease forwards .5s;
+  position:relative;z-index:2;
+}
+.hero-script.y{
+  color:var(--deep);
+  animation-delay:.75s;
+  background:linear-gradient(135deg,var(--deep),var(--rose),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero-connector{
+  font-family:'Marcellus',serif;
+  font-size:clamp(.9rem,2.5vw,1.3rem);
+  letter-spacing:.5em;color:var(--gold);
+  margin:.8rem 0;display:block;
+  opacity:0;animation:riseUp 1s ease forwards .65s;
+}
+
+/* thin line */
+.hero-vline{width:1px;height:55px;background:linear-gradient(to bottom,transparent,var(--rose),transparent);margin:2rem auto;opacity:0;animation:fadeIn 1s ease forwards 1.2s;}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.05rem,2.6vw,1.5rem);
+  font-style:italic;font-weight:300;
+  color:var(--warm);max-width:720px;line-height:2.1;
+  opacity:0;animation:riseUp 1.1s ease forwards 1.4s;
+}
+
+.hero-sub{
+  margin-top:2rem;
+  font-size:.6rem;letter-spacing:.55em;color:var(--muted);font-weight:300;
+  opacity:0;animation:riseUp 1s ease forwards 1.8s;
+}
+
+.hero-pill{
+  margin-top:2rem;
+  display:inline-flex;align-items:center;gap:.8rem;
+  padding:.65rem 2rem;
+  background:rgba(255,255,255,.85);
+  border:1px solid var(--petal);border-radius:100px;
+  font-size:.65rem;letter-spacing:.3em;color:var(--rose);
+  box-shadow:0 10px 35px var(--shadow),0 0 0 1px rgba(255,255,255,.6);
+  backdrop-filter:blur(8px);
+  opacity:0;animation:riseUp 1s ease forwards 2.1s;
+}
+
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeIn 1s ease forwards 2.8s;
+}
+.scroll-hint span{font-size:.55rem;letter-spacing:.45em;color:var(--lightmut);}
+.scroll-hint-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--rose),transparent);animation:sline 2s ease-in-out infinite;}
+@keyframes sline{0%,100%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(.4);opacity:.3;}}
+
+/* ════════════════ DIVIDER ════════════════ */
+.div-wrap{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;
+  padding:2.5rem 2rem;
+}
+.div-l{flex:1;max-width:200px;height:1px;background:linear-gradient(to right,transparent,var(--petal));}
+.div-r{flex:1;max-width:200px;height:1px;background:linear-gradient(to left,transparent,var(--petal));}
+.div-o{font-size:.9rem;color:var(--rose);opacity:.45;letter-spacing:.4rem;}
+
+/* ════════════════ SECTIONS ════════════════ */
+section{position:relative;z-index:2;padding:8rem 2rem;}
+.si{max-width:900px;margin:0 auto;}
+
+.eyebrow{
+  font-family:'Cinzel Decorative',serif;
+  font-size:.55rem;letter-spacing:.55em;color:var(--gold);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.eyebrow::before{content:'';width:35px;height:1px;background:var(--gold);opacity:.5;}
+
+.stitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5.5vw,4.2rem);
+  font-weight:300;font-style:italic;
+  color:var(--ink);margin-bottom:4rem;line-height:1.15;
+}
+.stitle span{color:var(--rose);font-weight:600;}
+
+/* ════════════════ STORY ════════════════ */
+.story-sec{
+  background:
+    linear-gradient(160deg,#fff8f3 0%,var(--ivory) 100%);
+}
+
+.story-layout{
+  display:grid;grid-template-columns:220px 1fr;gap:5rem;align-items:start;
+}
+
+.story-aside{position:sticky;top:5rem;}
+
+.date-card{
+  background:white;
+  border:1px solid var(--soft);
+  border-radius:24px;
+  padding:2.5rem 1.8rem;
+  text-align:center;
+  box-shadow:0 20px 60px var(--shadow),0 0 0 1px rgba(255,255,255,.9);
+  position:relative;overflow:hidden;
+}
+.date-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));
+}
+.date-card .mo{font-family:'Cinzel Decorative',serif;font-size:.55rem;letter-spacing:.4em;color:var(--gold);margin-bottom:.4rem;}
+.date-card .dd{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:700;color:var(--rose);line-height:1;display:block;}
+.date-card .yr{font-size:.65rem;letter-spacing:.3em;color:var(--lightmut);display:block;margin-top:.2rem;}
+.date-card .dtag{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--soft);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--warm);line-height:1.6;}
+.date-card .icons{margin-top:1rem;font-size:1rem;letter-spacing:.4rem;}
+
+/* winding path visual */
+.path-wrap{margin:2rem 0;display:flex;justify-content:center;}
+.path-wrap svg{width:180px;opacity:.18;}
+
+.story-body{}
+.prose{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.05rem,2.2vw,1.28rem);
+  font-weight:400;line-height:2.1;
+  color:var(--warm);
+}
+.prose p{margin-bottom:1.8rem;}
+.prose p:last-child{margin-bottom:0;}
+.prose .pull{
+  font-size:1.5em;font-style:italic;font-weight:600;
+  color:var(--rose);display:block;
+  margin:1.5rem 0;line-height:1.3;
+}
+.prose strong{font-weight:600;color:var(--ink);}
+
+/* ════════════════ WHAT WE ARE ════════════════ */
+.wwa-sec{
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,#fff3ec,var(--ivory) 75%);
+  text-align:center;
+}
+
+.wwa-script{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(3rem,8vw,6rem);
+  color:var(--rose);line-height:1;
+  margin-bottom:3rem;
+  filter:drop-shadow(0 4px 18px rgba(184,92,80,.16));
+}
+
+/* 2×2 masonry-feel cards */
+.wwa-cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;margin:3rem 0;
+}
+.wwa-c{
+  background:white;
+  border:1px solid var(--soft);
+  border-radius:28px;
+  padding:3rem 2rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 35px rgba(0,0,0,.04);
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+}
+.wwa-c::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(184,92,80,.04),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.wwa-c:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 30px 70px var(--shadow);border-color:var(--petal);}
+.wwa-c:hover::before{opacity:1;}
+.wwa-c .icon{font-size:2.8rem;display:block;margin-bottom:1.2rem;}
+.wwa-c .ctitle{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--rose);margin-bottom:.7rem;}
+.wwa-c .ctext{font-size:.85rem;line-height:1.9;color:var(--muted);}
+
+/* nth card bigger */
+.wwa-c:nth-child(1){grid-row:span 1;}
+
+.wwa-prose{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.05rem,2.3vw,1.3rem);
+  font-style:italic;font-weight:400;
+  line-height:2.1;color:var(--warm);
+  max-width:680px;margin:0 auto;
+}
+.wwa-prose p{margin-bottom:1.5rem;}
+
+/* ════════════════ PROMISES ════════════════ */
+.prom-sec{
+  background:linear-gradient(180deg,var(--ivory),#fff8f2 50%,var(--ivory));
+}
+
+.promise-list{display:flex;flex-direction:column;gap:1.1rem;margin-top:3rem;}
+
+.pc{
+  display:flex;align-items:center;gap:2rem;
+  background:white;
+  border:1px solid var(--soft);
+  border-radius:20px;
+  padding:1.8rem 2.5rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.03);
+  transition:all .35s ease;
+}
+.pc::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(to bottom,var(--rose),var(--gold));
+  border-radius:3px 0 0 3px;
+  transform:scaleY(0);transition:transform .35s ease;
+  transform-origin:top;
+}
+.pc:hover{transform:translateX(10px);border-color:var(--petal);box-shadow:0 15px 45px var(--shadow);}
+.pc:hover::before{transform:scaleY(1);}
+
+.pc-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;
+  color:var(--soft);flex-shrink:0;width:48px;text-align:center;
+  transition:color .35s;line-height:1;
+}
+.pc:hover .pc-num{color:var(--rose);}
+.pc-text{
+  flex:1;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2vw,1.18rem);
+  font-style:italic;color:var(--warm);line-height:1.85;
+}
+.pc-ico{font-size:1.3rem;flex-shrink:0;}
+
+/* ════════════════ OUR WORLD ════════════════ */
+.world-sec{
+  background:radial-gradient(ellipse 80% 70% at 50% 40%,#fff0e8,var(--ivory) 80%);
+  text-align:center;
+}
+
+/* animated SVG heart */
+.heart-wrap{position:relative;width:220px;height:200px;margin:0 auto 3.5rem;}
+.heart-svg{width:100%;height:100%;animation:hbeat 1.9s ease-in-out infinite;filter:drop-shadow(0 15px 40px rgba(184,92,80,.22));}
+@keyframes hbeat{
+  0%,100%{transform:scale(1);}
+  14%{transform:scale(1.13);}
+  28%{transform:scale(1);}
+  42%{transform:scale(1.08);}
+  70%{transform:scale(1);}
+}
+.heart-label{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Dancing Script',cursive;
+  color:white;line-height:1.4;
+  text-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.heart-label .hl1{font-size:1.5rem;}
+.heart-label .hl2{font-size:1rem;opacity:.85;}
+
+/* pulse rings */
+.heart-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(184,92,80,.12);
+  animation:rpulse 3s ease-out infinite;
+  pointer-events:none;
+}
+.heart-ring:nth-child(1){inset:-25px;animation-delay:0s;}
+.heart-ring:nth-child(2){inset:-50px;animation-delay:1s;}
+.heart-ring:nth-child(3){inset:-75px;animation-delay:2s;}
+@keyframes rpulse{0%{opacity:.5;}100%{opacity:0;transform:scale(1.07);}}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:2.5rem 0;}
+.tag{
+  padding:.45rem 1.4rem;
+  background:white;border:1px solid var(--soft);border-radius:100px;
+  font-size:.65rem;letter-spacing:.3em;color:var(--rose);
+  box-shadow:0 4px 14px var(--shadow);
+  transition:all .3s ease;cursor:default;
+}
+.tag:hover{background:var(--rose);color:white;border-color:var(--rose);transform:translateY(-3px);}
+
+.world-prose{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.05rem,2.3vw,1.28rem);
+  font-style:italic;font-weight:400;
+  line-height:2.1;color:var(--warm);
+  max-width:700px;margin:0 auto;
+}
+.world-prose p{margin-bottom:1.5rem;}
+
+/* ════════════════ CLOSING ════════════════ */
+.close-sec{
+  background:linear-gradient(180deg,var(--ivory),#fff9f5);
+  padding-bottom:5rem;
+}
+
+.close-card{
+  max-width:780px;margin:0 auto;
+  background:white;
+  border:1px solid var(--soft);
+  border-radius:36px;
+  padding:5.5rem 4.5rem;
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 50px 100px rgba(184,92,80,.1),
+    0 0 0 1px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.8);
+}
+.close-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));
+}
+.close-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--rose),var(--gold));
+}
+
+/* inner ornament */
+.close-orn{text-align:center;margin-bottom:3rem;}
+.close-orn .ds{
+  font-family:'Dancing Script',cursive;
+  font-size:3.5rem;color:var(--rose);display:block;line-height:1;
+  filter:drop-shadow(0 3px 12px rgba(184,92,80,.18));
+}
+.close-orn .gl{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto;}
+
+.close-prose{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.05rem,2.2vw,1.25rem);
+  font-style:italic;font-weight:400;
+  line-height:2.1;color:var(--warm);text-align:center;
+}
+.close-prose p{margin-bottom:1.5rem;}
+.close-prose .big{font-size:1.45em;color:var(--rose);display:block;margin:1.5rem 0;font-weight:600;}
+
+.close-sign{text-align:center;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--soft);}
+.close-sign .sig{font-family:'Dancing Script',cursive;font-size:3.2rem;color:var(--rose);display:block;line-height:1;filter:drop-shadow(0 2px 8px rgba(184,92,80,.15));}
+.close-sign .since{font-size:.6rem;letter-spacing:.45em;color:var(--lightmut);margin-top:.8rem;display:block;}
+
+/* ════════════════ FOOTER ════════════════ */
+footer{
+  position:relative;z-index:2;
+  text-align:center;padding:4rem 2rem 3rem;
+  background:var(--parchment);
+  border-top:1px solid var(--soft);
+}
+footer .fs{font-family:'Dancing Script',cursive;font-size:3rem;color:var(--rose);display:block;margin-bottom:.4rem;filter:drop-shadow(0 2px 8px rgba(184,92,80,.14));}
+footer .fh{font-size:1.1rem;color:var(--rose);letter-spacing:.5rem;opacity:.5;margin:1rem 0;}
+footer .ft{font-size:.6rem;letter-spacing:.4em;color:var(--lightmut);}
+
+/* ════════════════ REVEAL ════════════════ */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.05s;}.d2{transition-delay:.15s;}.d3{transition-delay:.25s;}
+.d4{transition-delay:.35s;}.d5{transition-delay:.45s;}.d6{transition-delay:.55s;}
+.d7{transition-delay:.65s;}.d8{transition-delay:.75s;}
+
+/* ════════════════ KEYFRAMES ════════════════ */
+@keyframes riseUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ════════════════ RESPONSIVE ════════════════ */
+@media(max-width:680px){
+  .story-layout{grid-template-columns:1fr;gap:3rem;}
+  .story-aside{position:static;}
+  .wwa-cards{grid-template-columns:1fr;}
+  .close-card{padding:3rem 1.5rem;}
+  .pc{flex-direction:column;gap:.6rem;text-align:center;}
+  .pc-num{width:auto;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-o"></div>
+<canvas id="canvas"></canvas>
+
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero">
+  <div class="hero-arc ha1"></div>
+  <div class="hero-arc ha2"></div>
+  <div class="hero-arc ha3"></div>
+  <div class="corner tl">✦</div>
+  <div class="corner tr">✦</div>
+  <div class="corner bl">✦</div>
+  <div class="corner br">✦</div>
+
+  <div class="hero-label">A LOVE STORY &nbsp;·&nbsp; APRIL 2026 &nbsp;·&nbsp; FOREVER</div>
+
+  <div class="hero-script">Santhosh</div>
+  <span class="hero-connector">— & —</span>
+  <div class="hero-script y">Yoshitha</div>
+
+  <div class="hero-vline"></div>
+
+  <p class="hero-tagline">
+    "You were random. Now you are everything.<br>
+    We chose each other — not for a period of time, but till our last breath.<br>
+    This is not just love. This is a journey we are taking together,<br>
+    all the way to the peaks."
+  </p>
+
+  <div class="hero-sub">YOU ARE MINE &nbsp;·&nbsp; I AM YOURS &nbsp;·&nbsp; AND THAT WILL NEVER CHANGE</div>
+
+  <div class="hero-pill">❤ &nbsp; Since April 11 &nbsp; · &nbsp; And every day after &nbsp; ❤</div>
+
+  <div class="scroll-hint">
+    <span>OUR STORY</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</div>
+
+<!-- divider -->
+<div class="div-wrap"><div class="div-l"></div><div class="div-o">❧ ✦ ❧</div><div class="div-r"></div></div>
+
+<!-- ══════════════ STORY ══════════════ -->
+<section class="story-sec">
+  <div class="si">
+    <div class="eyebrow rv d1">Our Story</div>
+    <h2 class="stitle rv d2">How it all <span>began</span></h2>
+
+    <div class="story-layout">
+      <div class="story-aside rv d3">
+        <div class="date-card">
+          <div class="mo">APRIL</div>
+          <span class="dd">11</span>
+          <span class="yr">2025</span>
+          <div class="dtag">The night one minute became forever</div>
+          <div class="icons">🌙 📞 💕</div>
+        </div>
+
+        <div class="path-wrap">
+          <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,100 C40,80 60,110 80,70 C100,30 120,90 160,20" stroke="#b85c50" stroke-width="2" fill="none" stroke-dasharray="4,6" stroke-linecap="round"/>
+            <circle cx="20" cy="100" r="5" fill="#b85c50" opacity=".5"/>
+            <circle cx="160" cy="20" r="5" fill="#c4924a" opacity=".5"/>
+            <text x="8" y="115" font-size="8" fill="#9a7060" font-family="Lato">Start</text>
+            <text x="140" y="16" font-size="8" fill="#9a7060" font-family="Lato">Forever</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="story-body rv d4">
+        <div class="prose">
+          <p>Yoshitha, we met on Snapchat. Just two strangers. No expectations, no plans, just casual conversation. We didn't feel anything special at first.</p>
+          <p>Then came April 11. Our first call.</p>
+          <p>I asked you to call. You said — <strong>okay, but only one minute, not more than that.</strong></p>
+          <span class="pull">"That one minute turned into more than an hour."</span>
+          <p>I loved your voice the moment I heard it. The way you talked, the way you made me feel — I started liking you without even realizing it. After that call, one thing was clear in my heart — <strong>I cannot lose this girl.</strong></p>
+          <p>So I held on.</p>
+          <p>We talked more. I started liking you more and more, quietly, without saying it. Slowly we started treating each other differently — something more than just strangers, something more than just friends. We both felt it. So we took that step.</p>
+          <p>And then we took the biggest step.</p>
+          <p>We decided to love each other. Till the very end. Till our last breath. We stepped into something that belongs only to us — no one else knows, no one else needs to. <strong>Just me and you.</strong></p>
+          <p>Our love is not ordinary. We both chose this — with full heart, full trust, full love. We are loving eachother more than we expected.</p>
+          <p>We have planned our future. Together. We are not just dreaming — <strong>we are decided.</strong> We will travel this life side by side, through every high and every low, loving each other deeper with every passing day.</p>
+          <p>If a problem comes — we solve it. We don't leave. That's what we promised each other.</p>
+          <p>Now you feel I am yours. I feel you are mine. <strong>That feeling is never going away.</strong></p>
+          <p>We don't just want to be in love. We want to keep falling deeper — every single day, every single moment, till our very last breath.</p>
+          <p><strong>This is not just a relationship. This is our life. This is our forever.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-wrap"><div class="div-l"></div><div class="div-o">❧ ✦ ❧</div><div class="div-r"></div></div>
+
+<!-- ══════════════ WHAT WE ARE ══════════════ -->
+<section class="wwa-sec">
+  <div class="si">
+    <div class="eyebrow rv d1" style="justify-content:center">What We Are</div>
+    <h2 class="stitle rv d2" style="text-align:center">Beyond every <span>word</span></h2>
+
+    <div class="wwa-script rv d3">Mine & Yours</div>
+
+    <div class="wwa-cards rv d4">
+      <div class="wwa-c">
+        <span class="icon">💞</span>
+        <div class="ctitle">Lovers</div>
+        <div class="ctext">Not just in feeling — in every choice, every moment, every breath we take together.</div>
+      </div>
+      <div class="wwa-c">
+        <span class="icon">🤝</span>
+        <div class="ctitle">Partners</div>
+        <div class="ctext">Side by side. Through every high and every low. Always together, always.</div>
+      </div>
+      <div class="wwa-c">
+        <span class="icon">🌍</span>
+        <div class="ctitle">Each Other's World</div>
+        <div class="ctext">In our world — we are everything. No limits. No boundaries. Just us, completely.</div>
+      </div>
+      <div class="wwa-c">
+        <span class="icon">♾️</span>
+        <div class="ctitle">Forever</div>
+        <div class="ctext">We chose this. And we keep choosing each other. Every single day, without hesitation.</div>
+      </div>
+    </div>
+
+    <div class="wwa-prose rv d5">
+      <p>Yoshitha, you are not just my girlfriend. You are not just my lover. You are something I cannot even put into words — something only my heart fully understands.</p>
+      <p>I have never felt this for anyone. Ever.</p>
+      <p>You are completely different. You are beyond every label, beyond every definition. What you are to me — no word is big enough for that.</p>
+      <p>When I talk to you I feel happy. I blush. I get angry. I laugh. I feel everything — and that everything feels like love. Only you can make me feel this much, this deeply, this honestly.</p>
+      <p>You are special in a way that is permanent. You have a place in my heart that nobody gave you — you built it yourself, without even trying.</p>
+      <p><em>No one replaces you. Not in my mind. Not in my heart. Not now. Not ever.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="div-wrap"><div class="div-l"></div><div class="div-o">❧ ✦ ❧</div><div class="div-r"></div></div>
+
+<!-- ══════════════ PROMISES ══════════════ -->
+<section class="prom-sec">
+  <div class="si">
+    <div class="eyebrow rv d1">My Promises To You</div>
+    <h2 class="stitle rv d2">Words I will <span>always</span> keep</h2>
+
+    <div class="promise-list">
+      <div class="pc rv d1"><div class="pc-num">01</div><div class="pc-text">I am loving you. Not loved. Not will love. Right now, in this moment — I am loving you with everything I have.</div><div class="pc-ico">🤍</div></div>
+      <div class="pc rv d2"><div class="pc-num">02</div><div class="pc-text">I will never stop loving you. Not when it gets hard. Not when life gets complicated. Not ever.</div><div class="pc-ico">🔥</div></div>
+      <div class="pc rv d3"><div class="pc-num">03</div><div class="pc-text">I will always choose you. Every single time. In every situation. You are my choice — today, tomorrow and forever.</div><div class="pc-ico">⭐</div></div>
+      <div class="pc rv d4"><div class="pc-num">04</div><div class="pc-text">I will never stop treating you as my first priority. You are not an option to me. You are always first — in my mind, in my heart, in everything I do.</div><div class="pc-ico">👑</div></div>
+      <div class="pc rv d5"><div class="pc-num">05</div><div class="pc-text">No one takes your place. No one even comes close. Your place in my heart is yours alone — and it will stay that way forever.</div><div class="pc-ico">💫</div></div>
+      <div class="pc rv d6"><div class="pc-num">06</div><div class="pc-text">If any problem comes — I will not run. I will stay. I will solve it. I will never leave you because of a problem or a disturbance. Never.</div><div class="pc-ico">🛡️</div></div>
+      <div class="pc rv d7"><div class="pc-num">07</div><div class="pc-text">I will keep my ego aside. I will keep my anger aside. Everything aside — if that is what it takes to stay with you. You matter more than all of that.</div><div class="pc-ico">🌹</div></div>
+      <div class="pc rv d8"><div class="pc-num">08</div><div class="pc-text">I will never leave you. Not in anger. Not in silence. Not in any situation. I will do anything for you Yoshitha. Anything. This is my promise. And I keep my promises.</div><div class="pc-ico">♾️</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div-wrap"><div class="div-l"></div><div class="div-o">❧ ✦ ❧</div><div class="div-r"></div></div>
+
+<!-- ══════════════ OUR WORLD ══════════════ -->
+<section class="world-sec">
+  <div class="si">
+    <div class="eyebrow rv d1" style="justify-content:center">Our Little World</div>
+    <h2 class="stitle rv d2" style="text-align:center">Just <span>me</span> and <span>you</span></h2>
+
+    <div class="rv d3">
+      <div class="heart-wrap">
+        <div class="heart-ring"></div>
+        <div class="heart-ring"></div>
+        <div class="heart-ring"></div>
+        <svg class="heart-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c97060"/>
+              <stop offset="50%" stop-color="#b85c50"/>
+              <stop offset="100%" stop-color="#c4924a"/>
+            </linearGradient>
+            <filter id="hf"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M110 175 C110 175 22 118 22 65 C22 38 44 20 72 20 C89 20 105 31 110 43 C115 31 131 20 148 20 C176 20 198 38 198 65 C198 118 110 175 110 175Z" fill="url(#hg)" filter="url(#hf)"/>
+        </svg>
+        <div class="heart-label">
+          <span class="hl1">S & Y</span>
+          <span class="hl2">Forever</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tags rv d4">
+      <span class="tag">LOVERS</span>
+      <span class="tag">PARTNERS</span>
+      <span class="tag">COUPLE</span>
+      <span class="tag">EACH OTHER'S</span>
+      <span class="tag">NO LIMITS</span>
+      <span class="tag">NO BOUNDARIES</span>
+      <span class="tag">FOREVER</span>
+    </div>
+
+    <div class="world-prose rv d5">
+      <p>Yoshitha, the world doesn't know about us. And honestly — I love that.</p>
+      <p>What we have is too precious to be shown. Too real to be explained. Too deep to be understood by anyone who isn't us.</p>
+      <p>Our love lives in our hearts. In our own world that nobody can see, nobody can enter and nobody can ever touch. A world that belongs only to us — built by us, felt by us, known only by us.</p>
+      <p>And in our world — we are everything. We are lovers. We are partners. We are a couple. We are each other's person. There are no limits between us. No boundaries. No holding back. In our world we are completely, fully, deeply — each other's.</p>
+      <p>Nobody sees it. Nobody knows it. But we know.</p>
+      <p><em>Just me. Just you. Just this. Our own little world. And I never want to leave it.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="div-wrap"><div class="div-l"></div><div class="div-o">❧ ✦ ❧</div><div class="div-r"></div></div>
+
+<!-- ══════════════ CLOSING ══════════════ -->
+<section class="close-sec">
+  <div class="si">
+    <div class="eyebrow rv d1" style="justify-content:center">To You, Always</div>
+    <h2 class="stitle rv d2" style="text-align:center">My last <span>words</span> on this page</h2>
+
+    <div class="close-card rv d3">
+      <div class="close-orn">
+        <span class="ds">For Yoshitha</span>
+        <div class="gl"></div>
+      </div>
+      <div class="close-prose">
+        <p>Yoshitha, this is everything I wanted to say. Maybe I didn't say it perfectly. Maybe I missed some words. But I know you felt it. Because that's what we do — we feel each other without needing perfect words.</p>
+        <span class="big">I love you. Simple as that. Deep as that.</span>
+        <p>I don't want a day without you. I don't want a future without you. I don't want to breathe a life that doesn't have you in it.</p>
+        <p>So I am asking you Yoshitha — officially, from my heart — <em>be with me. Forever.</em> Not just in our conversations, not just in our little world — but in every moment, every day, every year, till our very last breath.</p>
+        <p>Give me your heart. I promise I will take care of it more than anything and more than anyone ever could.</p>
+        <p>You chose me. I chose you. <em>Now let's never let go.</em></p>
+        <span class="big">I love you Yoshitha. Forever and beyond.</span>
+      </div>
+      <div class="close-sign">
+        <span class="sig">Santhosh</span>
+        <span class="since">SINCE APRIL 11 · AND EVERY DAY AFTER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="fh">❤ &nbsp; ❤ &nbsp; ❤</div>
+  <span class="fs">Santhosh & Yoshitha</span>
+  <div class="ft">OUR LOVE · OUR WORLD · OUR FOREVER</div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),curo=document.getElementById('cur-o');
+let mx=0,my=0,ox=0,oy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){ox+=(mx-ox)*.11;oy+=(my-oy)*.11;curo.style.left=ox+'px';curo.style.top=oy+'px';requestAnimationFrame(loop);})();
+
+/* ── FALLING PETALS / PARTICLES ── */
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+function rsz(){canvas.width=innerWidth;canvas.height=innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+
+const cols=['rgba(184,92,80,.15)','rgba(196,146,74,.12)','rgba(201,112,96,.13)','rgba(184,92,80,.08)','rgba(230,190,170,.2)'];
+const pts=Array.from({length:55},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight-innerHeight,
+  r:Math.random()*5+2,
+  dx:(Math.random()-.5)*.5,
+  dy:Math.random()*.7+.25,
+  rot:Math.random()*360,
+  dr:(Math.random()-.5)*1.2,
+  c:cols[Math.floor(Math.random()*cols.length)],
+  type:Math.random()>.6?'heart':Math.random()>.5?'ellipse':'circle'
+}));
+
+function drawHeart(x,y,s,rot,alpha){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot*Math.PI/180);ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  ctx.moveTo(0,-s*.5);
+  ctx.bezierCurveTo(s*.6,-s*1.2,s*1.5,-s*.2,0,s*.8);
+  ctx.bezierCurveTo(-s*1.5,-s*.2,-s*.6,-s*1.2,0,-s*.5);
+  ctx.fillStyle='rgba(184,92,80,.15)';ctx.fill();
+  ctx.restore();
+}
+
+function frame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+    if(p.type==='heart'){drawHeart(0,0,p.r*2,0,.8);}
+    else if(p.type==='ellipse'){ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*1.6,0,0,Math.PI*2);ctx.fillStyle=p.c;ctx.fill();}
+    else{ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.fill();}
+    ctx.restore();
+    p.x+=p.dx;p.y+=p.dy;p.rot+=p.dr;
+    if(p.y>canvas.height+20){p.y=-20;p.x=Math.random()*canvas.width;}
+    if(p.x<-20)p.x=canvas.width+20;
+    if(p.x>canvas.width+20)p.x=-20;
+  });
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ── SCROLL REVEAL ── */
+const rvs=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1});
+rvs.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
